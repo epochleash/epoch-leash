@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="v.css">
+<style>.clock{position:absolute;left:64px;top:150px;font-size:96px;font-weight:600;letter-spacing:-.04em}
+.lane{position:absolute;left:64px;right:64px;height:120px;padding:18px 22px;display:flex;align-items:center;gap:18px}.lane img{width:72px;height:72px}
+.lane b{font-size:26px}.lane span{font-size:19px;color:rgba(255,255,255,.75)}.st{margin-left:auto;font-size:16px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3)}
+.dead{filter:grayscale(1) brightness(.6)}</style></head><body>
+<div class="stage v16" id="s"><div class="bg dark"></div><div class="num mono">04 / 20</div>
+<div class="t"><div class="k">What happens at 3am</div><h1 class="h">Your server dies. Nothing breaks.</h1></div>
+<div class="clock mono" id="clk"></div>
+<div class="lane glass" style="top:290px"><img class="ava" id="ra" src="../../assets/chars/rook.svg"><div><b>Rook</b><br><span id="ta"></span></div><span class="st" id="sa"></span></div>
+<div class="lane glass" style="top:430px"><img class="ava" id="rb" src="../../assets/chars/brann.svg"><div><b>Brann</b><br><span id="tb"></span></div><span class="st" id="sb"></span></div>
+<div class="cap" id="cap"></div></div>
+<script>
+window.DUR = 12;
+const K = [[0,"03:00:00","trading, renewing the lease","holder · epoch 7","reading the lease, free","standby",""],
+ [2,"03:00:14","✗ server crashed (kill -9)","gone","reading the lease, free","standby","Rook's server dies mid-shift."],
+ [4.5,"03:03:20","lease expired, nobody renewed","—","lease expired · waiting settle delay D","standby","The lease runs out on its own. No alert, no human."],
+ [7,"03:03:22","—","—","acquire() → epoch 8 ✓ took the baton","holder · epoch 8","Brann takes the baton about two seconds after expiry."],
+ [9,"03:03:25","comes back, tries an old order","stale · epoch 7","trading","holder · epoch 8","Rook wakes up with epoch 7. The vault says no: NotHolder()."]];
+window.render = (t) => { let c = K[0]; for (const k of K) if (t >= k[0]) c = k;
+ document.getElementById('clk').textContent = c[1] + " UTC"; document.getElementById('ta').textContent = c[2]; document.getElementById('sa').textContent = c[3];
+ document.getElementById('tb').textContent = c[4]; document.getElementById('sb').textContent = c[5]; document.getElementById('cap').textContent = c[6];
+ document.getElementById('ra').className = 'ava' + (t >= 2 && t < 9 ? ' dead' : '');
+ const on = (id, x) => { const e = document.getElementById(id); e.style.background = x ? '#fff' : 'transparent'; e.style.color = x ? '#0b1118' : '#fff'; };
+ on('sa', t < 2); on('sb', t >= 7); };
+render(0);
+</script></body></html>

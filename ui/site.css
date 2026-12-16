@@ -956,3 +956,14 @@ body { overflow-x: clip; } /* the full-bleed footer band uses 100vw */
 .pl-note code { font-size: 12px; color: #fff; }
 @media (max-width: 1000px) { .pl-grid { grid-template-columns: 1fr; } .pl-right { position: static; } }
 @media (max-width: 560px) { .pl-fields { grid-template-columns: 1fr; } }
+
+/* ================================================================ hero CA bar */
+.ca-bar { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 6px 6px 6px 14px; border-radius: 999px; max-width: 100%;
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.07)); border: 1px solid rgba(255,255,255,.24);
+  backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); color: #fff; font-size: 14px; }
+.ca-k { font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+.ca-v { font-size: 13.5px; color: rgba(255,255,255,.85); font-variant-ligatures: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 8px; }
+.ca-bar:not(.set) .ca-v { font-family: inherit; font-size: 14px; color: rgba(255,255,255,.75); }
+.ca-btn { font: inherit; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.12); color: #fff; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.ca-btn:hover { background: rgba(255,255,255,.22); }
+@media (max-width: 640px) { .ca-v { max-width: 46vw; } }

@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../after/after.css">
+<style>
+.stage{display:block}.top{position:absolute;left:100px;right:100px;top:80px}.h{font-size:78px}.sub{margin-top:18px;font-size:25px;line-height:1.45;color:rgba(255,255,255,.8);max-width:1150px}
+.body{position:absolute;left:100px;right:100px;top:400px;bottom:120px}
+.grid{display:grid;gap:18px;align-content:start}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{padding:26px 28px}.card h3{font-size:34px;margin-bottom:10px}.card p{font-size:22px;line-height:1.45}.tag{font-size:15px}
+.json{font-size:22px;line-height:1.6;padding:24px 28px;white-space:pre;margin:0}
+.ch{position:absolute;right:120px;top:190px;width:420px;height:420px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;height:100%}.vs .card{border-width:1px}.vs .no h3{color:#fca5a5}.vs .yes h3{color:#6ee7b7}
+.vs li{font-size:24px;line-height:1.5;color:rgba(255,255,255,.8);margin:6px 0}.vs ul{margin:10px 0 0;padding-left:22px}
+.qa .card h3{font-size:30px}.qa .card p{font-size:22px}
+.big{font-size:150px !important}
+.foot{left:100px;bottom:56px;font-size:19px}.num{position:absolute;right:100px;bottom:56px;font-size:19px;color:rgba(255,255,255,.5)}
+</style></head><body>
+<div class="stage w16" id="s"><div class="bg" id="bg"></div><div class="top" id="top"></div><div class="body" id="body"></div><img class="ch ava" id="ch" hidden>
+<div class="foot">epochleash.xyz · $EPOCH · @Epochleash</div><div class="num mono" id="num"></div></div>
+<script src="posts.js"></script>
+<script>
+const n = +new URLSearchParams(location.search).get('n'); const P = POSTS[n];
+const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.getElementById('bg').className = 'bg ' + (P.bg || 'dim');
+document.getElementById('top').innerHTML = `<div class="k">${esc(P.k)}</div><h1 class="h ${P.bigTitle ? 'big' : ''}">${P.h}</h1>${P.sub ? `<div class="sub" style="${P.ch ? 'max-width:860px' : ''}">${esc(P.sub)}</div>` : ''}`;
+document.getElementById('num').textContent = String(n).padStart(2, '0') + ' / 20';
+const B = document.getElementById('body');
+if (P.ch) { const c = document.getElementById('ch'); c.src = `../../assets/chars/${P.ch}.svg`; c.hidden = false; }
+if (P.cards) B.innerHTML = `<div class="grid g${P.cards.length > 4 ? 3 : P.cards.length}">${P.cards.map(([h, p, t]) => `<div class="card glass">${t ? `<span class="tag">${esc(t)}</span>` : ''}<h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>`;
+if (P.qa) B.innerHTML = `<div class="grid g2 qa">${P.qa.map(([h, p]) => `<div class="card glass"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>`;
+if (P.json) B.innerHTML = `<div class="grid g2"><pre class="json glass mono">${esc(P.json)}</pre><div class="grid" style="grid-template-rows:repeat(${P.notes.length},1fr)">${P.notes.map(([h, p]) => `<div class="card glass"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div>`;
+if (P.vs) B.innerHTML = `<div class="vs"><div class="card glass no"><h3>${esc(P.vs[0][0])}</h3><ul>${P.vs[0][1].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="card glass yes"><h3>${esc(P.vs[1][0])}</h3><ul>${P.vs[1][1].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
+if (P.bodyTop) B.style.top = P.bodyTop + 'px';
+</script></body></html>

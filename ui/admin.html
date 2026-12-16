@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" /><title>Epoch Leash · Admin</title>
+<link rel="icon" href="./assets/marks/epoch-badge.svg" />
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap");
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: "Inter Tight", system-ui, sans-serif; color: #fff;
+  background: linear-gradient(rgba(6,10,16,.78), rgba(6,10,16,.9)), url(./assets/bg-hero.jpg) center 70% / cover fixed; }
+.card { width: min(520px, 92vw); padding: 30px; border-radius: 22px; background: rgba(14,20,30,.62); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(18px); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; margin-bottom: 22px; }
+.brand img { width: 30px; border-radius: 24%; }
+h1 { margin: 0 0 6px; font-size: 30px; font-weight: 600; letter-spacing: -.03em; }
+p { margin: 0 0 18px; color: rgba(255,255,255,.7); font-size: 15px; line-height: 1.5; }
+label { display: block; font-size: 13px; color: rgba(255,255,255,.7); margin: 14px 0 6px; }
+input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; }
+input:focus { outline: 2px solid rgba(147,197,253,.5); border-color: #93c5fd; }
+input.mono, .mono { font-family: "JetBrains Mono", monospace; font-variant-ligatures: none; font-size: 14px; }
+.row { display: flex; gap: 8px; margin-top: 16px; }
+button { font: inherit; font-weight: 500; padding: 11px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
+button.primary { background: #fff; color: #0b1118; border-color: #fff; }
+button:disabled { opacity: .5; cursor: default; }
+.msg { margin-top: 14px; font-size: 14px; min-height: 20px; }
+.ok { color: #6ee7b7; } .bad { color: #fca5a5; }
+.cur { padding: 14px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); word-break: break-all; }
+.cur small { display: block; color: rgba(255,255,255,.6); margin-top: 6px; font-family: "Inter Tight", sans-serif; }
+[hidden] { display: none !important; }
+</style></head><body>
+<main class="card">
+  <div class="brand"><img src="./assets/marks/epoch-badge.svg" alt="" />Epoch Leash · Admin</div>
+  <form id="login">
+    <h1>Enter PIN</h1>
+    <p>Only the team can change the contract address shown on the site.</p>
+    <label for="pin">PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required />
+    <div class="row"><button class="primary" type="submit">Unlock</button></div>
+    <div class="msg" id="loginMsg" role="status"></div>
+  </form>
+  <form id="panel" hidden>
+    <h1>$EPOCH contract address</h1>
+    <p>This is the CA shown in the bar on the site's hero. It is checked on Robinhood Chain mainnet before it is saved.</p>
+    <label>Live on the site now</label>
+    <div class="cur mono" id="current">—</div>
+    <label for="ca">New CA</label>
+    <input id="ca" class="mono" placeholder="0x…" spellcheck="false" autocomplete="off" />
+    <div class="row"><button class="primary" type="submit" id="save">Save CA</button><button type="button" id="clear">Clear</button><button type="button" id="lock">Lock</button></div>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let pin = "";
+const show = (c) => { $("current").innerHTML = c && c.ca ? `${c.ca}<small>${[c.symbol, c.name].filter(Boolean).join(" · ") || "token"} · set ${c.setAt ? new Date(c.setAt).toISOString().replace("T", " ").slice(0, 16) + " UTC" : ""}</small>` : "Not set: the site shows “launching soon on Pons”."; };
+const post = async (url, data) => { const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) }); return { ok: r.ok, j: await r.json().catch(() => ({ error: "server error" })) }; };
+$("login").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("loginMsg").textContent = "Checking…"; $("loginMsg").className = "msg";
+  const { ok, j } = await post("/api/login", { pin: $("pin").value });
+  if (!ok) { $("loginMsg").textContent = j.error; $("loginMsg").className = "msg bad"; return; }
+  pin = $("pin").value; $("pin").value = ""; $("login").hidden = true; $("panel").hidden = false; show(j.current); $("ca").focus();
+});
+async function save(ca) {
+  $("msg").textContent = ca ? "Checking the address on Robinhood Chain…" : "Clearing…"; $("msg").className = "msg";
+  $("save").disabled = $("clear").disabled = true;
+  const { ok, j } = await post("/api/ca", { pin, ca });
+  $("save").disabled = $("clear").disabled = false;
+  if (!ok) { $("msg").textContent = j.error; $("msg").className = "msg bad"; if (/PIN|attempts/.test(j.error)) lock(); return; }
+  show(j.current); $("ca").value = "";
+  $("msg").textContent = ca ? `Saved. The site shows ${j.current.symbol ? "$" + j.current.symbol + " " : ""}now.` : "Cleared."; $("msg").className = "msg ok";
+}
+$("panel").addEventListener("submit", (e) => { e.preventDefault(); const v = $("ca").value.trim(); if (v) save(v); });
+$("clear").addEventListener("click", () => { if (confirm("Remove the CA from the site?")) save(""); });
+function lock() { pin = ""; $("panel").hidden = true; $("login").hidden = false; $("pin").focus(); }
+$("lock").addEventListener("click", lock);
+</script>
+</body></html>

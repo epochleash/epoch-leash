@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="v.css">
+<style>.term{position:absolute;left:64px;right:64px;top:160px;height:440px;padding:22px 26px;font-size:17px;line-height:1.8;white-space:pre}</style></head><body>
+<div class="stage v16" id="s"><div class="bg dark"></div><div class="num mono">13 / 20</div>
+<div class="t"><div class="k">Before you run it</div><h1 class="h">Dry-run every plan. It sends nothing.</h1></div>
+<div class="term glass mono" id="tm"></div><div class="cap" id="cap"></div></div>
+<script>
+window.DUR = 13;
+const L = [[.4,'$ node plan.mjs check plans/typo.json',''],[1.6,'✗ plan plans/typo.json is invalid:','bad'],[2.0,'  - unknown field "ammount" for type dca','bad'],[2.4,'  - every: bad duration "1 hour": use 30s, 5m, 1h or 1d','bad'],
+ [4.6,'$ node plan.mjs check plans/dca.json',''],[5.8,'✓ plans/dca.json is valid: "Buy 10 USDG every 1h" (dca)','ok'],[6.4,'  vault 0x1fE0…1DB6 on mainnet: 1.0 WETH, 700 USDG, price 1372.80','muted'],[7.0,'  decides every 33803 blocks (~3600s; chain runs 0.106s/block)','muted'],[7.6,'  next decision: dca buy 10.000000 quote @ 1372.80 (slippage 50 bps)','']];
+window.render = (t) => { document.getElementById('tm').innerHTML = L.filter(([a]) => t >= a).map(([a, s, c]) => { const isCmd = s.startsWith('$'); const sh = isCmd ? s.slice(0, Math.floor(Math.min(1, (t - a) / .9) * s.length)) : s; return `<div class="${c}">${sh.replace(/</g,'&lt;')}</div>`; }).join('');
+ document.getElementById('cap').textContent = t < 4.4 ? 'A typo is an error, never a silent change to your plan.' : t < 8.4 ? 'Then it reads your real vault and shows the next order, without sending it.' : 'Happy with it? Run the same file with your replicas.'; };
+render(0);
+</script></body></html>

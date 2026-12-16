@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="v.css">
+<style>.bars{position:absolute;left:64px;right:420px;top:170px;height:380px;display:flex;align-items:flex-end;gap:16px}
+.bar{flex:1;border-radius:10px 10px 4px 4px;background:rgba(255,255,255,.85);position:relative}.bar i{position:absolute;top:-30px;left:0;right:0;text-align:center;font-style:normal;font-size:15px;color:rgba(255,255,255,.75)}
+.bar.t{background:repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 6px,rgba(255,255,255,.06) 6px 12px)}
+.side{position:absolute;right:64px;top:170px;width:330px;padding:20px;font-size:16px;line-height:1.9}.lb{position:absolute;left:64px;right:420px;top:560px;display:flex;gap:16px;font-size:14px;color:rgba(255,255,255,.55)}.lb span{flex:1;text-align:center}</style></head><body>
+<div class="stage v16" id="s"><div class="bg dark"></div><div class="num mono">16 / 20</div>
+<div class="t"><div class="k">Auto-brake, step by step</div><h1 class="h">Target-based, so a missed step catches up.</h1></div>
+<div class="bars" id="bars"></div><div class="lb"><span>start</span><span>step 1</span><span>step 2</span><span>step 3</span><span>step 4</span><span>step 5</span></div>
+<div class="side glass mono" id="side"></div><div class="cap" id="cap"></div></div>
+<script>
+window.DUR = 13;
+const target = [1, .8, .6, .4, .2, 0];
+// step 2 fills only half (thin pool), step 3 catches up to its target
+const actual = [1, .8, .7, .4, .2, 0];
+window.render = (t) => { const k = Math.max(0, Math.min(5, Math.floor((t - .8) / 1.7)));
+ document.getElementById('bars').innerHTML = target.map((g, i) => { const shown = i <= k; const a = actual[i]; return `<div class="bar ${shown ? '' : 't'}" style="height:${(shown ? a : g) * 100 + 2}%;${shown && i === 2 ? 'background:#fcd34d' : ''}"><i>${shown ? a.toFixed(1) : ''}</i></div>`; }).join('');
+ document.getElementById('side').innerHTML = `<b>Wren · keeper</b><br>step ${k} of 5<br>target ${target[k].toFixed(1)} WETH<br>held   ${actual[k].toFixed(1)} WETH<br>tips   ${(k * 0.5).toFixed(1)} USDG`;
+ document.getElementById('cap').textContent = k === 2 ? 'Step 2 only half-filled. The next poke sells toward its own target, so the gap closes.' : k >= 5 ? 'Flat. Reduce-only, oracle-bounded, about one step a minute.' : 'No holder past the grace period: each poke() sells toward a 20% lower target.'; };
+render(0);
+</script></body></html>

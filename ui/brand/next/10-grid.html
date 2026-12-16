@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="v.css">
+<style>svg{position:absolute;left:64px;top:150px}.lg{position:absolute;right:64px;top:150px;width:300px;padding:18px;font-size:15px;line-height:1.9}</style></head><body>
+<div class="stage v16" id="s"><div class="bg dark"></div><div class="num mono">10 / 20</div>
+<div class="t"><div class="k">Plan explained · Grid</div><h1 class="h">Buy the dips, sell the bounces, by rule.</h1></div>
+<svg width="820" height="460" id="g"></svg><div class="lg glass mono" id="lg"></div>
+<div class="cap">grid: 1,200 to 1,500 USDG, 7 levels, 15 USDG per order. Simulated price path.</div></div>
+<script>
+window.DUR = 12;
+const W = 820, H = 460, lo = 1200, hi = 1500, L = 7, step = (hi - lo) / (L - 1);
+const px = (t) => 1350 + 95 * Math.sin(t * .9) + 40 * Math.sin(t * 2.3 + 1);
+const y = (p) => H - 20 - (p - lo + 30) / (hi - lo + 60) * (H - 40);
+const lvl = (p) => Math.max(0, Math.min(L - 1, Math.floor((p - lo) / step)));
+window.render = (t) => {
+  let s = ''; for (let i = 0; i < L; i++) { const yy = y(lo + i * step); s += `<line x1="0" x2="${W}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.14)" stroke-dasharray="4 6"/><text x="6" y="${yy - 6}" fill="rgba(255,255,255,.45)" font-size="13" font-family="JetBrains Mono">${lo + i * step}</text>`; }
+  const N = Math.floor(t * 30), pts = []; let last = null; const ev = [];
+  for (let i = 0; i <= N; i++) { const tt = i / 30, p = px(tt); pts.push(`${(tt / window.DUR) * W},${y(p)}`); const l = lvl(p); if (last !== null && l !== last) ev.push({ x: (tt / window.DUR) * W, y: y(p), buy: l < last, p }); last = l; }
+  s += `<polyline points="${pts.join(' ')}" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+  for (const e of ev) s += `<circle cx="${e.x}" cy="${e.y}" r="8" fill="${e.buy ? '#6ee7b7' : '#fca5a5'}"/>`;
+  document.getElementById('g').innerHTML = s;
+  document.getElementById('lg').innerHTML = `<b>Orders</b><br>` + ev.slice(-9).map((e) => `<span class="${e.buy ? 'ok' : 'bad'}">${e.buy ? 'buy  15 USDG' : 'sell ≈15 USDG'}</span> @ ${e.p.toFixed(0)}`).join('<br>');
+};
+render(0);
+</script></body></html>

@@ -80,6 +80,12 @@
         <button class="btn glassbtn" id="demoBtn" type="button">Try the simulator</button>
       </div>
       <div id="loadErr" role="status"></div>
+      <div class="ca-bar" id="caBar" aria-live="polite">
+        <span class="ca-k">$EPOCH CA</span>
+        <span class="ca-v mono" id="caVal">Launching soon on Pons</span>
+        <button class="ca-btn" id="caCopy" type="button" hidden>Copy</button>
+        <a class="ca-btn" id="caLink" href="#" target="_blank" rel="noopener" hidden>Explorer ↗</a>
+      </div>
     </div>
 
     <div class="hero-chip"><span class="pixel" id="heroEpoch">E-000</span><span class="s-dot live" id="liveDot"></span><span id="livePill">Live</span></div>
@@ -372,5 +378,6 @@
 
 <script type="module" src="./app.js"></script>
 <script src="./plans.js"></script>
+<script src="./ca.js"></script>
 </body>
 </html>
