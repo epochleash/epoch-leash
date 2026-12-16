@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="after.css">
+<style>.t{position:absolute;left:100px;top:80px}.h{font-size:70px}.sub{margin-top:16px;font-size:24px;color:rgba(255,255,255,.75);max-width:1100px}
+.g{position:absolute;left:100px;right:100px;top:420px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.card{min-height:230px}.card h3{font-size:30px}.card p{font-size:19px}
+.json{position:absolute;right:100px;top:70px;font-size:15px;line-height:1.55;padding:18px 22px;width:420px}</style></head><body>
+<div class="stage w16" id="s"><div class="bg dark"></div>
+ <div class="t"><div class="k">New · Trading plans</div><h1 class="h">Your plan,<br>your rules.</h1>
+  <div class="sub">Every owner writes their own strategy as a plan. No code.</div></div>
+ <pre class="json glass mono">{
+  "type": "dca",
+  "side": "buy",
+  "amount": 10,
+  "every": "1h",
+  "onlyBelow": 1500,
+  "limits": { "maxOrdersPerHour": 2 }
+}</pre>
+ <div class="g">
+  <div class="card glass"><span class="tag">hold</span><h3>Hold</h3><p>Keeps the lease, never trades. The safe default.</p></div>
+  <div class="card glass"><span class="tag">dca</span><h3>DCA</h3><p>A fixed buy or sell on a schedule, with price filters and a total cap.</p></div>
+  <div class="card glass"><span class="tag">twap</span><h3>TWAP</h3><p>One big order split into equal slices over time.</p></div>
+  <div class="card glass"><span class="tag">rebalance</span><h3>Rebalance</h3><p>Holds a target share in WETH. Trades only outside the band.</p></div>
+  <div class="card glass"><span class="tag">grid</span><h3>Grid</h3><p>Buys as price falls through a level, sells as it rises.</p></div>
+ </div>
+ <div class="foot" style="left:100px;bottom:60px">Plans can only make the bot more careful. The vault's limits always apply.</div>
+</div></body></html>

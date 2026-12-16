@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="after.css">
+<style>
+.side{position:absolute;left:48px;top:48px;bottom:48px;width:330px;padding:26px 22px}
+.side .brand{position:static;font-size:20px;margin-bottom:26px}
+.st{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:12px;font-size:16px;color:rgba(255,255,255,.5);margin-bottom:4px}
+.st i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:1px solid rgba(255,255,255,.25);flex:none}
+.st.on{background:rgba(255,255,255,.1);color:#fff}.st.on i{background:#fff;color:#0b1118;border-color:#fff}.st.done{color:rgba(255,255,255,.75)}.st.done i{background:rgba(110,231,183,.2);border-color:#6ee7b7;color:#6ee7b7}
+.main{position:absolute;left:410px;right:48px;top:48px;bottom:48px}
+.main .k{font-size:15px}.main h1{font-size:44px;margin:10px 0 10px}.main p{margin:0;font-size:19px;line-height:1.45;color:rgba(255,255,255,.78);max-width:760px}
+.term{position:absolute;left:0;right:0;bottom:0;height:330px;padding:20px 24px;font-size:15.5px;line-height:1.75;overflow:hidden}
+.term .bar{display:flex;gap:7px;margin-bottom:12px}.term .bar b{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.22)}
+.ln{white-space:pre}.cur{display:inline-block;width:9px;height:18px;background:#fff;vertical-align:-3px}
+.intro,.outro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.intro h1,.outro h1{font-size:64px;margin:14px 0 12px;font-weight:600;letter-spacing:-.045em}
+.intro p,.outro p{font-size:22px;color:rgba(255,255,255,.8);margin:0}
+.fade{transition:none}
+</style></head><body>
+<div class="stage v16" id="s"><div class="bg dim" id="bg"></div>
+ <div class="intro" id="intro"><img src="../../assets/marks/epoch-badge.svg" width="96" class="ava"><h1>How to use Epoch Leash</h1><p>From an empty folder to bots guarding a vault, in seven steps.</p></div>
+ <div id="app"><div class="side glass"><div class="brand"><img src="../../assets/marks/epoch-badge.svg" width="34">Epoch Leash</div><div id="steps"></div></div>
+  <div class="main"><div class="k" id="sk"></div><h1 class="h" id="sh"></h1><p id="sp"></p><div class="term glass mono" id="term"><div class="bar"><b></b><b></b><b></b></div><div id="tl"></div></div></div></div>
+ <div class="outro" id="outro"><img src="../../assets/marks/epoch-badge.svg" width="96" class="ava"><h1>Your bots, on a leash.</h1><p>Code and docs: github.com/epochleash/epoch-leash · epochleash.xyz</p></div>
+</div>
+<script>
+const S = [
+ { n: "Get the code", d: "Clone the repo and install the bot. You need Node and Foundry.", L: [
+   ["$ git clone https://github.com/epochleash/epoch-leash", ""], ["$ cd epoch-leash && forge build", ""], ["Compiler run successful", "ok"], ["$ cd bot && npm ci", ""], ["added 21 packages", "muted"] ] },
+ { n: "Create wallets", d: "One key per role: a deployer, two replicas and a keeper. Keys stay in your own .env; only addresses are printed.", L: [
+   ["$ node wallets.mjs", ""], ["deployer  0xdAFd…85E5", "muted"], ["rook      0x0170…F5c6   replica A", "muted"], ["brann     0xd5f0…3b6A   replica B", "muted"], ["wren      0x7530…a1F9   keeper", "muted"], ["keys saved to .env (git-ignored)", "ok"] ] },
+ { n: "Deploy your vault", d: "Fund the deployer with a little ETH, then deploy. You are the owner: the only one who can withdraw.", L: [
+   ["$ REPLICAS=0x0170…,0xd5f0… forge script script/Deploy.s.sol \\", ""], ["    --rpc-url https://rpc.mainnet.chain.robinhood.com --broadcast", ""], ["vault    0x1fE0…1DB6", "ok"], ["L=1800 G=1800 D=20 K=600 · cap 500 USDG · slippage 1%", "muted"], ["$ node fund.mjs --yes      # gas for rook, brann, wren", ""] ] },
+ { n: "Write your plan", d: "Use the plan builder on epochleash.xyz, or write the JSON yourself. Hold, DCA, TWAP, Rebalance or Grid.", L: [
+   ["$ cat plans/my-plan.json", ""], ['{ "type": "dca", "side": "buy", "amount": 10,', ""], ['  "every": "1h", "onlyBelow": 1500,', ""], ['  "limits": { "maxOrdersPerHour": 2 } }', ""] ] },
+ { n: "Dry run it", d: "The check reads your vault and prints the next order. It never sends a transaction.", L: [
+   ["$ node plan.mjs check plans/my-plan.json", ""], ['✓ valid: "Buy 10 USDG every 1h" (dca)', "ok"], ["decides every 33803 blocks (~3600s)", "muted"], ["next decision: dca buy 10 USDG @ 1372.80", "muted"] ] },
+ { n: "Run two replicas", d: "Start the same plan on two different hosts. One holds the lease and trades; the other waits and takes over if it goes quiet.", L: [
+   ["host A $ node replica.mjs --as rook --plan plans/my-plan.json", ""], ["[rook] acquired epoch 1 · expiry #139414139", "ok"], ["host B $ node replica.mjs --as brann --plan plans/my-plan.json", ""], ["[brann] standby · reading the lease for free", "muted"], ["# on mainnet a trading plan also needs ALLOW_MAINNET_TRADING=yes", "warn"] ] },
+ { n: "Watch and stay safe", d: "Open the dashboard. Run a keeper as a backup: if every bot dies, the vault brakes 20% per step until flat.", L: [
+   ["$ node keeper.mjs", ""], ["[keeper] armed: lease is held or within grace", "muted"], ["$ node watch.mjs          # every event, UTC timestamps", ""], ["[Renewed] rook renewed epoch 1 · expiry #139415939", "ok"], ["open https://epochleash.xyz", "muted"] ] },
+];
+const INTRO = 3.5, PER = 7, OUTRO = 4;
+window.DUR = INTRO + S.length * PER + OUTRO;
+const steps = document.getElementById('steps');
+steps.innerHTML = S.map((s, i) => `<div class="st" id="st${i}"><i>${i + 1}</i>${s.n}</div>`).join('');
+const clamp = (x) => Math.max(0, Math.min(1, x));
+window.render = (t) => {
+  const inA = clamp(1 - (t - (INTRO - .6)) / .6), outA = clamp((t - (INTRO + S.length * PER)) / .6);
+  document.getElementById('intro').style.opacity = inA;
+  document.getElementById('outro').style.opacity = outA;
+  document.getElementById('app').style.opacity = Math.min(1 - inA, 1 - outA);
+  const i = Math.max(0, Math.min(S.length - 1, Math.floor((t - INTRO) / PER)));
+  const lt = t - INTRO - i * PER;
+  S.forEach((_, k) => { document.getElementById('st' + k).className = 'st' + (k === i ? ' on' : k < i ? ' done' : ''); });
+  const s = S[i];
+  document.getElementById('sk').textContent = `Step ${i + 1} of ${S.length}`;
+  document.getElementById('sh').textContent = s.n;
+  document.getElementById('sp').textContent = s.d;
+  // type each line: commands are typed, outputs appear
+  let html = '', at = 0.6;
+  for (const [txt, cls] of s.L) {
+    const isCmd = txt.startsWith('$') || txt.startsWith('host') || txt.startsWith('    ') || txt.startsWith('{') || txt.startsWith('  "');
+    const dur = isCmd ? Math.min(1.1, txt.length * 0.022) : 0.25;
+    if (lt < at) break;
+    const shown = isCmd ? txt.slice(0, Math.floor(clamp((lt - at) / dur) * txt.length)) : txt;
+    html += `<div class="ln ${cls}">${shown.replace(/</g, '&lt;')}</div>`;
+    at += dur + 0.35;
+  }
+  document.getElementById('tl').innerHTML = html + `<span class="cur" style="opacity:${Math.floor(t * 2) % 2}"></span>`;
+};
+render(0);
+</script></body></html>
