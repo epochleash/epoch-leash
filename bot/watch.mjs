@@ -1,6 +1,6 @@
 // Event log + alerts. Tails every vault event, prints it, appends it to bot/events.jsonl, and optionally sends
 // the important ones to Telegram (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID in .env, both your own).
-import { appendFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { decodeEventLog } from "viem";
 import { pub, VAULT_ABI, vaultAddress, log, sleep, ROOT, short, revertName } from "./lib.mjs";
@@ -28,13 +28,22 @@ const fmt = (n, a) => {
     case "Acquired": return `${s("holder")} took the baton · epoch ${a.epoch} · expiry #${a.expiry}`;
     case "Renewed": return `${s("holder")} renewed epoch ${a.epoch} · expiry #${a.expiry}`;
     case "OrderSent": return `epoch ${a.epoch} nonce ${a.nonce} ${a.isBuy ? "buy" : "sell"} spent ${a.spent} got ${a.received}`;
-    case "Orphaned": return `ORPHANED · unwinding from size ${a.startSize}`;
+    case "Orphaned": return `AUTO-BRAKE · no holder, unwinding from size ${a.startSize}`;
     case "Poked": return `poke step ${a.step} by ${s("keeper")} · sold ${a.sold} · tip ${a.tip}`;
     default: return JSON.stringify(a, (k, v) => (typeof v === "bigint" ? v.toString() : v));
   }
 };
 
-let from = process.env.WATCH_FROM ? BigInt(process.env.WATCH_FROM) : (await pub.getBlockNumber()) - 2_000n;
+// Resume after the last block already written for this vault, so a restart never drops events.
+function resumeBlock() {
+  if (!existsSync(OUT)) return null;
+  const lines = readFileSync(OUT, "utf8").trim().split("\n").reverse();
+  for (const l of lines) {
+    try { const r = JSON.parse(l); if (!r.vault || r.vault.toLowerCase() === vaultAddress().toLowerCase()) return BigInt(r.block) + 1n; } catch {}
+  }
+  return null;
+}
+let from = process.env.WATCH_FROM ? BigInt(process.env.WATCH_FROM) : resumeBlock() ?? (await pub.getBlockNumber()) - 2_000n;
 log("watch", `vault ${vaultAddress()} from block ${from}${tg ? " · telegram on" : ""}`);
 
 for (;;) {
@@ -52,10 +61,11 @@ for (;;) {
         }
         const line = fmt(ev.eventName, ev.args);
         log(ev.eventName, line);
-        appendFileSync(OUT, JSON.stringify({ seenAt: new Date().toISOString(), block: l.blockNumber, tx: l.transactionHash, event: ev.eventName, args: ev.args }, (k, v) => (typeof v === "bigint" ? v.toString() : v)) + "\n");
+        appendFileSync(OUT, JSON.stringify({ seenAt: new Date().toISOString(), vault: vaultAddress(), block: l.blockNumber, tx: l.transactionHash, event: ev.eventName, args: ev.args }, (k, v) => (typeof v === "bigint" ? v.toString() : v)) + "\n");
         if (ALERT.has(ev.eventName)) await alert(`Epoch vault · ${ev.eventName}\n${line}`);
       }
       from = to + 1n;
+      if (to < head) continue; // still catching up: next chunk right away
     }
   } catch (e) {
     log("watch", `rpc error: ${revertName(e)}`);

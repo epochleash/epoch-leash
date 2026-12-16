@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>03 fencing</title><link rel="stylesheet" href="kit.css">
+<style>
+ .t { position:absolute; left:70px; top:56px; }
+ .t .k { font-size:16px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.66); }
+ .t h1 { margin:10px 0 0; font-size:52px; font-weight:600; letter-spacing:-.045em; line-height:1.02; }
+ .cols { position:absolute; left:70px; right:70px; top:220px; display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+ .term { padding:20px 22px; height:330px; overflow:hidden; }
+ .hd { display:flex; align-items:center; gap:12px; font-size:22px; font-weight:600; margin-bottom:14px; }
+ .hd img { width:44px; height:44px; }
+ .hd .st { margin-left:auto; font-size:14px; font-weight:500; padding:6px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.25); }
+ .ln { font-size:16px; line-height:1.75; white-space:nowrap; opacity:0; transform:translateY(6px); }
+ .cap { position:absolute; left:70px; right:70px; bottom:44px; font-size:24px; text-align:center; opacity:0; }
+ .cut { position:absolute; inset:0; background:rgba(239,68,68,.0); pointer-events:none; }
+</style></head><body>
+<div class="stage v16" id="s">
+ <div class="bg dark"></div>
+ <div class="t"><div class="k">02 · Epoch fencing</div><h1>Late orders from an old leader<br>never reach the market.</h1></div>
+ <div class="cols">
+  <div class="term glass mono" id="A"><div class="hd"><img class="ava" src="../../assets/chars/rook.svg">Rook <span class="st" id="sa">epoch 1 · holder</span></div></div>
+  <div class="term glass mono" id="B"><div class="hd"><img class="ava" src="../../assets/chars/brann.svg">Brann <span class="st" id="sb">standby</span></div></div>
+ </div>
+ <div class="cap" id="cap">The vault itself checks the epoch. A partitioned bot cannot sneak an order in.</div>
+ <div class="cut" id="cut"></div>
+</div>
+<script>
+window.DUR = 11;
+const A = [[0.4,"order epoch 1 · nonce 41 · buy","ok","✓ filled"],[1.3,"renew epoch 1 · 900 blocks left","ok","✓"],[2.3,"⚠ network partition","warn",""],[3.0,"…retrying RPC…","muted",""],[6.6,"order epoch 1 · nonce 42 · sell","",""],[7.4,"REVERT NotHolder()","bad","✗ rejected by the vault"]];
+const B = [[0.8,"reading lease · free","muted",""],[3.4,"lease expired · waiting settle D","muted",""],[4.8,"acquire() → epoch 2","ok","✓ took the baton"],[5.6,"order epoch 2 · nonce 43 · buy","ok","✓ filled"]];
+function lines(el, list, t){ el.querySelectorAll('.ln').forEach(n=>n.remove()); for(const [at,txt,cls,tail] of list){ const d=document.createElement('div'); d.className='ln '+cls; d.innerHTML=`<span class="muted">#${139417000+Math.round(at*95)}</span>  ${txt} <b>${tail}</b>`; const k=Math.max(0,Math.min(1,(t-at)/.35)); d.style.opacity=k; d.style.transform=`translateY(${(1-k)*6}px)`; el.appendChild(d);} }
+window.render = (t) => {
+  lines(document.getElementById('A'), A, t); lines(document.getElementById('B'), B, t);
+  document.getElementById('sa').textContent = t < 2.3 ? 'epoch 1 · holder' : t < 4.8 ? 'partitioned' : 'stale · epoch 1';
+  document.getElementById('sb').textContent = t < 4.8 ? 'standby' : 'epoch 2 · holder';
+  document.getElementById('sb').style.background = t >= 4.8 ? '#fff' : 'transparent'; document.getElementById('sb').style.color = t >= 4.8 ? '#0b1118' : '#fff';
+  const f = t>7.4 && t<8.2 ? (1-(t-7.4)/.8)*.18 : 0; document.getElementById('cut').style.background = `rgba(239,68,68,${f})`;
+  document.getElementById('cap').style.opacity = Math.max(0, Math.min(1, (t-8.2)/.6));
+};
+render(0);
+</script></body></html>

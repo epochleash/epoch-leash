@@ -49,7 +49,10 @@ contract Deploy is Script {
         address adapter;
         uint256 maxOracleAge;
 
-        if (block.chainid == 4663) {
+        // MAINNET_VENUE=true on a local fork of mainnet (anvil --fork-url ... --chain-id 31337) uses the real
+        // WETH/USDG pool and Chainlink feed, so the bots can be exercised end to end without real money.
+        bool realVenue = block.chainid == 4663 || vm.envOr("MAINNET_VENUE", false);
+        if (realVenue) {
             risk = WETH;
             quote = USDG;
             oracle = ETH_USD;
@@ -88,7 +91,7 @@ contract Deploy is Script {
             })
         );
 
-        if (block.chainid != 4663) {
+        if (!realVenue) {
             // Testnet: seed the vault so the demo has something to trade and unwind.
             MockERC20(risk).mint(address(vault), 2 ether);
             MockERC20(quote).mint(address(vault), 5_000e6);

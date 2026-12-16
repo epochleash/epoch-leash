@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>04 auto-brake</title><link rel="stylesheet" href="kit.css">
+<style>
+ .t { position:absolute; left:70px; top:56px; }
+ .t .k { font-size:16px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.66); }
+ .t h1 { margin:10px 0 0; font-size:52px; font-weight:600; letter-spacing:-.045em; line-height:1.02; }
+ .bots { position:absolute; left:70px; top:236px; display:flex; gap:16px; }
+ .bot { display:flex; align-items:center; gap:12px; padding:12px 18px 12px 12px; font-size:20px; font-weight:600; }
+ .bot img { width:48px; height:48px; transition:none; }
+ .bot .s { font-size:14px; font-weight:500; color:rgba(255,255,255,.7); }
+ .panel { position:absolute; left:70px; right:70px; top:340px; padding:26px 30px; }
+ .row { display:flex; justify-content:space-between; align-items:baseline; font-size:20px; }
+ .big { font-size:64px; font-weight:600; letter-spacing:-.04em; }
+ .track { height:30px; border-radius:12px; background:rgba(255,255,255,.1); margin-top:16px; overflow:hidden; }
+ .fill { height:100%; background:#fff; border-radius:12px; }
+ .steps { display:flex; gap:8px; margin-top:16px; }
+ .steps i { flex:1; height:10px; border-radius:6px; background:rgba(255,255,255,.14); }
+ .wren { position:absolute; right:70px; top:226px; display:flex; align-items:center; gap:12px; padding:12px 18px 12px 12px; font-size:20px; font-weight:600; }
+ .wren img { width:56px; height:56px; }
+ .cap { position:absolute; left:70px; right:70px; bottom:40px; font-size:23px; text-align:center; }
+</style></head><body>
+<div class="stage v16" id="s">
+ <div class="bg dark"></div>
+ <div class="t"><div class="k">03 · Auto-brake</div><h1>Every bot down?<br>The vault brakes on its own.</h1></div>
+ <div class="bots">
+  <div class="bot glass"><img class="ava" id="ir" src="../../assets/chars/rook.svg"><div>Rook<div class="s" id="sr">holder</div></div></div>
+  <div class="bot glass"><img class="ava" id="ib" src="../../assets/chars/brann.svg"><div>Brann<div class="s" id="sb">standby</div></div></div>
+ </div>
+ <div class="wren glass" id="w"><img class="ava" src="../../assets/chars/wren.svg"><div>Wren · keeper<div class="s" id="sw">watching isOrphan()</div></div></div>
+ <div class="panel glass">
+  <div class="row"><span class="muted" id="phase">Lease held</span><span class="muted mono" id="blk"></span></div>
+  <div class="row" style="margin-top:6px"><span class="big" id="pos">1.00 WETH</span><span class="muted" id="tip">keeper tips: 0.0 USDG</span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="steps" id="steps"><i></i><i></i><i></i><i></i><i></i></div>
+ </div>
+ <div class="cap" id="cap">20% per step, oracle-bounded, reduce-only. Anyone can poke() it, and earns a tip.</div>
+</div>
+<script>
+window.DUR = 13;
+const KILL = 1.2, ORPH = 3.6, STEP = 1.45;
+window.render = (t) => {
+  const dead = t >= KILL;
+  for (const [img, s] of [['ir','sr'],['ib','sb']]) { document.getElementById(img).style.filter = dead ? 'grayscale(1) brightness(.55)' : 'none'; document.getElementById(s).textContent = dead ? 'killed (kill -9)' : (s==='sr'?'holder':'standby'); }
+  const n = t < ORPH ? 0 : Math.min(5, 1 + Math.floor((t - ORPH) / STEP));
+  const blk = 139420000 + Math.round(t * 140);
+  document.getElementById('blk').textContent = '#' + blk.toLocaleString('en-US');
+  document.getElementById('phase').textContent = !dead ? 'Lease held' : t < ORPH ? `No holder · grace counting down` : n < 5 ? `Auto-brake · step ${n} of 5` : 'Flat. Position closed safely.';
+  const target = 1 - n * 0.2; const prev = 1 - Math.max(0, n - 1) * 0.2;
+  const k = n === 0 ? 1 : Math.min(1, (t - (ORPH + (n - 1) * STEP)) / 0.5);
+  const size = n === 0 ? 1 : prev + (target - prev) * k;
+  document.getElementById('pos').textContent = size.toFixed(2) + ' WETH';
+  document.getElementById('fill').style.width = (size * 100) + '%';
+  document.querySelectorAll('#steps i').forEach((e, i) => e.style.background = i < n ? '#fff' : 'rgba(255,255,255,.14)');
+  document.getElementById('tip').textContent = `keeper tips: ${(n * 0.5).toFixed(1)} USDG`;
+  document.getElementById('sw').textContent = n === 0 ? 'watching isOrphan()' : n < 5 ? `poke() #${n}` : 'done';
+  document.getElementById('w').style.boxShadow = n > 0 && k < 1 ? '0 0 0 2px rgba(255,255,255,.7), 0 30px 60px rgba(0,0,0,.35)' : '';
+  document.getElementById('cap').style.opacity = Math.max(0, Math.min(1, (t - 10.8) / .6));
+};
+render(0);
+</script></body></html>

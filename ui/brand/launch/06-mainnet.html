@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>06 mainnet</title><link rel="stylesheet" href="kit.css">
+<style>
+ .center { position:absolute; left:0; right:0; text-align:center; }
+ .logo { top:118px; display:flex; justify-content:center; }
+ .logo img { width:120px; height:120px; border-radius:26%; box-shadow:0 20px 50px rgba(0,0,0,.45); }
+ .h1 { top:268px; font-size:62px; font-weight:600; letter-spacing:-.045em; }
+ .sub { top:350px; font-size:24px; color:rgba(255,255,255,.8); }
+ .stats { position:absolute; left:110px; right:110px; top:430px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+ .st { padding:18px 18px 16px; text-align:center; }
+ .st b { display:block; font-size:42px; font-weight:600; letter-spacing:-.03em; }
+ .st span { font-size:15px; color:rgba(255,255,255,.7); }
+ .addr { top:580px; font-size:17px; }
+ .cta { top:628px; display:flex; justify-content:center; gap:12px; font-size:19px; }
+ .fade { opacity:0; }
+</style></head><body>
+<div class="stage v16" id="s">
+ <div class="bg dim" id="bg"></div>
+ <div class="center logo fade" id="e1"><img src="../../assets/marks/epoch-badge.svg"></div>
+ <div class="center h1 fade" id="e2">Live on Robinhood Chain.</div>
+ <div class="center sub fade" id="e3">Lease, fencing and auto-brake, enforced by the vault that holds the funds.</div>
+ <div class="stats">
+  <div class="st glass fade" id="s1"><b id="n1">0</b><span>contract tests passing</span></div>
+  <div class="st glass fade" id="s2"><b id="n2">0</b><span>fuzzed calls per invariant</span></div>
+  <div class="st glass fade" id="s3"><b id="n3">0/5</b><span>sabotaged contracts caught</span></div>
+  <div class="st glass fade" id="s4"><b>✓</b><span>failover proven on mainnet</span></div>
+ </div>
+ <div class="center addr mono muted fade" id="e4">vault 0x1fE0bc0a3d850Ac2899b12409Fa158ab6ab81DB6</div>
+ <div class="center cta fade" id="e5"><span class="pill">epochleash.xyz</span><span class="pill">$EPOCH soon on Pons</span><span class="pill">github.com/epochleash</span></div>
+</div>
+<script>
+window.DUR = 10;
+const ease = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+function show(id, at, t, dy = 14) { const k = ease((t - at) / .7); const e = document.getElementById(id); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * dy}px)`; }
+window.render = (t) => {
+  document.getElementById('bg').style.transform = `scale(${1.08 - 0.06 * Math.min(1, t / 10)})`;
+  show('e1', .2, t); show('e2', .8, t); show('e3', 1.4, t);
+  ['s1','s2','s3','s4'].forEach((id, i) => show(id, 2.4 + i * .35, t));
+  const c = (a) => ease((t - a) / 1.6);
+  document.getElementById('n1').textContent = Math.round(42 * c(2.6));
+  document.getElementById('n2').textContent = Math.round(32768 * c(2.9)).toLocaleString('en-US');
+  document.getElementById('n3').textContent = Math.round(5 * c(3.3)) + '/5';
+  show('e4', 5.2, t); show('e5', 5.8, t);
+};
+render(0);
+</script></body></html>

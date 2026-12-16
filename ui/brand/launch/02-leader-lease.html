@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>02 leader lease</title><link rel="stylesheet" href="kit.css">
+<style>
+ .t { position:absolute; left:100px; top:92px; }
+ .t .k { font-size:20px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.66); }
+ .t h1 { margin:14px 0 0; font-size:76px; font-weight:600; letter-spacing:-.045em; line-height:1; }
+ .t p { margin:18px 0 0; font-size:25px; color:rgba(255,255,255,.8); max-width:900px; line-height:1.35; }
+ .cards { position:absolute; left:100px; right:100px; top:400px; display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+ .card { padding:30px 32px; display:flex; gap:24px; align-items:center; }
+ .card .n { font-size:36px; font-weight:600; letter-spacing:-.03em; }
+ .card .r { font-size:20px; margin-top:6px; }
+ .badge { margin-left:auto; padding:10px 18px; border-radius:999px; font-size:19px; font-weight:600; }
+ .badge.on { background:#fff; color:#0b1118; } .badge.off { border:1px solid rgba(255,255,255,.3); color:rgba(255,255,255,.75); }
+ .tl { position:absolute; left:100px; right:100px; bottom:96px; }
+ .bar { display:flex; height:46px; border-radius:14px; overflow:hidden; gap:4px; }
+ .bar div { display:grid; place-items:center; font-size:18px; font-weight:600; color:#0b1118; }
+ .lbl { display:flex; justify-content:space-between; margin-top:12px; font-size:17px; }
+</style></head><body>
+<div class="stage w16" id="s">
+ <div class="bg dim"></div>
+ <div class="t">
+  <div class="k">01 · Leader lease</div>
+  <h1>One wheel for every replica.</h1>
+  <p>Replicas race for an on-chain lease. Only the holder of the newest epoch can trade. The others stand by, reading for free.</p>
+ </div>
+ <div class="cards">
+  <div class="card glass"><img class="ava" src="../../assets/chars/rook.svg" width="104"><div><div class="n">Rook</div><div class="r muted">AWS · ap-southeast-1</div></div><span class="badge on">Holds the baton · epoch 1</span></div>
+  <div class="card glass"><img class="ava" src="../../assets/chars/brann.svg" width="104"><div><div class="n">Brann</div><div class="r muted">Hetzner · fsn1</div></div><span class="badge off">Standby</span></div>
+ </div>
+ <div class="tl">
+  <div class="bar"><div style="flex:20;background:#fff">lease L · renewed every L/2</div><div style="flex:3;background:rgba(255,255,255,.55)">D</div><div style="flex:10;background:rgba(255,255,255,.28);color:#fff">grace G</div><div style="flex:6;background:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 8px,rgba(255,255,255,.06) 8px 16px);color:#fff">auto-brake</div></div>
+  <div class="lbl muted"><span>Counted in L2 blocks, never wall-clock time</span><span>Takeover only after expiry + settle delay D</span></div>
+ </div>
+</div></body></html>
