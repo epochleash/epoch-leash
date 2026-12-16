@@ -2,8 +2,10 @@ import { Sim } from "./sim.js";
 
 const DUMMY = document.createElement("div");
 const $ = (id) => document.getElementById(id) || DUMMY;
-const DEFAULT_RPC = "https://rpc.testnet.chain.robinhood.com";
-const RH_TESTNET = 46630;
+const DEFAULT_RPC = "https://rpc.mainnet.chain.robinhood.com";
+const LIVE_VAULT = "0x1fE0bc0a3d850Ac2899b12409Fa158ab6ab81DB6"; // Epoch Leash vault on Robinhood Chain mainnet
+const LIVE_VAULT_BLOCK = 139410299n; // its deploy block: replay events from here so the replica list is complete
+const RH_TESTNET = 4663; // mainnet (name kept for the wallet-switch code below)
 // replicas are named characters, not "Replica 1/2": live mode hands these out in the order replicas appear
 const CHARACTERS = ["Rook", "Brann", "Cyra", "Dorian", "Esme", "Fenn", "Ilse", "Juno"];
 
@@ -383,7 +385,7 @@ async function pollLive() {
     ["clock", "currentLease", "isOrphan", "orphan", "lastNonce", "balances", "oraclePrice"].map((f) => read(f).catch(() => null)));
   const block = Number(clk);
   const head = await client.getBlockNumber();
-  if (liveState.fromBlock === null) liveState.fromBlock = head > 5000n ? head - 5000n : 0n;
+  if (liveState.fromBlock === null) liveState.fromBlock = vaultAddr.toLowerCase() === LIVE_VAULT.toLowerCase() && head - LIVE_VAULT_BLOCK < 400000n ? LIVE_VAULT_BLOCK : head > 5000n ? head - 5000n : 0n;
   if (head >= liveState.fromBlock) {
     const logs = await client.getLogs({ address: vaultAddr, events: abi.filter((x) => x.type === "event"), fromBlock: liveState.fromBlock, toBlock: head });
     liveState.fromBlock = head + 1n;
@@ -448,7 +450,7 @@ $("connectBtn").addEventListener("click", async () => {
   try {
     if (!window.ethereum) throw new Error("No browser wallet found (MetaMask/Rabby).");
     const v = await loadViem();
-    const chain = v.defineChain({ id: RH_TESTNET, name: "Robinhood Chain Testnet", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: { default: { http: [rpcUrl()] } } });
+    const chain = v.defineChain({ id: RH_TESTNET, name: "Robinhood Chain", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: { default: { http: [rpcUrl()] } } });
     const wc = v.createWalletClient({ chain, transport: v.custom(window.ethereum) });
     const [account] = await wc.requestAddresses();
     try { await wc.switchChain({ id: RH_TESTNET }); } catch { await wc.addChain({ chain }); }
@@ -521,6 +523,7 @@ if (qVault) {
   $("vaultInput").value = qVault;
   startLive(qVault).catch((e) => { showErr(e); startDemo(); });
 } else {
+  $("vaultInput").value = LIVE_VAULT;
   startDemo();
 }
 
