@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><title>Epoch Leash · avatar</title>
+<style>
+  html, body { margin: 0; background: #0a0f1c; }
+  /* X crops to a circle: full-bleed square, mark centred with room for the crop */
+  #avatar { width: 400px; height: 400px; position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #0c2a2b 0%, #3d3566 40%, #d9667a 74%, #ffc9a3 100%); }
+  #avatar::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 42%, rgba(255,255,255,.16), transparent 70%); }
+  #avatar img { position: absolute; left: 50%; top: 50%; width: 214px; height: 214px; transform: translate(-50%, -50%);
+    filter: drop-shadow(0 10px 24px rgba(10, 8, 30, .35)); z-index: 1; }
+</style></head>
+<body><div id="avatar"><img src="../assets/marks/epoch.svg" alt="Epoch Leash" /></div></body></html>

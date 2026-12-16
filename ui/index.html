@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Epoch Leash · Leader Lease Vault on Robinhood Chain</title>
+  <meta name="description" content="One wheel for every replica. Zero double orders. On-chain leader lease, fencing and auto-brake for multi-replica trading bots on Robinhood Chain." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://epochleash.xyz/" />
+  <meta property="og:title" content="Epoch Leash · Leader Lease Vault on Robinhood Chain" />
+  <meta property="og:description" content="One wheel for every replica. Zero double orders. On-chain leader lease, fencing and auto-brake for trading bots." />
+  <meta property="og:image" content="https://epochleash.xyz/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://epochleash.xyz/assets/og.png" />
+  <meta name="theme-color" content="#0a0f1c" />
+  <link rel="icon" type="image/svg+xml" href="./assets/marks/epoch-badge.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=Silkscreen&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+
+<!-- Ripple for the photo's own water pixels (nothing is redrawn). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- logo: Epoch, an aperture of six wedges (one cycle, six epochs; the running one slides out) on a hero-dusk badge -->
+  <symbol id="mark" viewBox="0 0 120 120"><linearGradient id="egNav" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#0c2a2b"/><stop offset=".38" stop-color="#3d3566"/><stop offset=".72" stop-color="#d9667a"/><stop offset="1" stop-color="#ffc9a3"/></linearGradient><rect width="120" height="120" rx="28" fill="url(#egNav)"/><g transform="translate(19 19) scale(.82)"><path fill="#fff" d="M50.00 40.00L31.10 7.27A44 44 0 0 1 68.90 7.27ZM56.06 49.50L74.96 16.77A44 44 0 0 1 93.86 49.50ZM56.06 56.50L93.86 56.50A44 44 0 0 1 74.96 89.23ZM50.00 60.00L68.90 92.73A44 44 0 0 1 31.10 92.73ZM43.94 56.50L25.04 89.23A44 44 0 0 1 6.14 56.50ZM43.94 49.50L6.14 49.50A44 44 0 0 1 25.04 16.77Z"/></g></symbol>
+  <filter id="ripple" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.07" numOctaves="2" seed="7" result="noise">
+      <animate attributeName="baseFrequency" dur="9s" values="0.006 0.07;0.008 0.095;0.006 0.07" repeatCount="indefinite" />
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
+
+<!-- ================================================================ HERO: the photo, framed -->
+<header class="hero" id="top">
+  <div class="hero-media">
+    <div class="frame" aria-hidden="true"><div class="layer">
+      <i class="water" data-w="772,768,298,54"></i>
+      <i class="water" data-w="772,814,142,56"></i>
+      <i class="water" data-w="1008,814,58,52"></i>
+      <i class="water" data-w="846,972,268,108"></i>
+      <div data-r="1086,739,124,98" data-fs="7.4" class="crt crt-live"></div>
+    </div></div>
+
+    <nav class="topbar" aria-label="Main">
+      <div class="brandbox">
+        <a class="brand" href="#top">
+          <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#mark" /></svg>
+          <span class="wordmark">Epoch Leash</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+        <div class="menu" id="menu">
+          <a href="#how">How it works</a><a href="#status">Live status</a><a href="#replicas">Replicas</a><a href="#guarantees">Guarantees</a><a href="#console">Console</a><a href="#keeper">Keeper</a>
+        </div>
+      </div>
+      <div class="top-right">
+        <a class="soc" href="https://github.com/epochleash" target="_blank" rel="noopener" aria-label="Epoch Leash on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        <a class="soc" href="https://x.com/Epochleash" target="_blank" rel="noopener" aria-label="Epoch Leash on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <span class="net"><span class="s-dot amber" id="netDot"></span><span id="netLabel">Demo mode</span></span>
+        <button class="link-btn" id="connectBtn">Connect</button>
+        <a class="btn blue" href="#console">Open console</a>
+      </div>
+    </nav>
+
+    <div class="hero-copy">
+      <div class="proof-line">
+        <span class="faces" aria-label="Rook, Brann, Wren and Odessa"><i title="Rook"></i><i title="Brann"></i><i title="Wren"></i><i title="Odessa"></i></span>
+        <span class="vbar"></span>
+        <span>For trading bots running on 2+ clouds</span>
+      </div>
+      <h1 class="serif">One wheel for every replica.<br /><em>Zero double orders.</em></h1>
+      <p class="lead">Leader lease, fencing and auto-brake, enforced by the vault contract itself on Robinhood Chain. Only the newest baton can trade.</p>
+      <div class="watch-row">
+        <form class="watch" id="loadForm" autocomplete="off">
+          <input id="vaultInput" placeholder="FencedVault address (0x…)" spellcheck="false" aria-label="Vault address" />
+          <button class="btn blue" type="submit">Watch vault</button>
+        </form>
+        <button class="btn glassbtn" id="demoBtn" type="button">Watch demo</button>
+      </div>
+      <div id="loadErr" role="status"></div>
+    </div>
+
+    <div class="hero-chip"><span class="pixel" id="heroEpoch">E-000</span><span class="s-dot live" id="liveDot"></span><span id="livePill">Live</span></div>
+  </div>
+</header>
+
+<div class="strip" aria-label="Built on">
+  <span><i>◎</i>Robinhood Chain</span><span><i>◇</i>Arbitrum Orbit</span><span><i>◐</i>Uniswap v3</span><span><i>⬡</i>Chainlink</span><span><i>⚒</i>Foundry</span><span><i>◈</i>viem</span><span><i>▣</i>Blockscout</span>
+</div>
+
+<!-- ================================================================ HOW IT WORKS: tabs + photo -->
+<section class="feature wrap" id="how">
+  <div class="f-left">
+    <div class="tabs" role="tablist" aria-label="How it works">
+      <button role="tab" class="on" data-tab="lease" aria-selected="true">Lease</button>
+      <button role="tab" data-tab="fencing" aria-selected="false">Fencing</button>
+      <button role="tab" data-tab="orphan" aria-selected="false">Auto-brake</button>
+      <button role="tab" data-tab="keeper" aria-selected="false">Keeper</button>
+    </div>
+    <h2 class="serif" id="fTitle"></h2>
+    <p class="f-desc" id="fDesc"></p>
+    <div class="f-items" id="fItems"></div>
+  </div>
+  <div class="f-right">
+    <div class="photo" id="fPhoto" data-crop="lease"></div>
+    <div class="widget" id="fWidget"></div>
+  </div>
+</section>
+
+<!-- ================================================================ LIVE STATUS: dark photo band -->
+<section class="ws" id="status">
+ <div class="ws-fit fit-screen" id="wsFit">
+  <div class="ws-head">
+    <span class="ws-pill">✦ Vault workspace &amp; live status</span>
+    <h2 class="serif">Watch the contract hold, <em>block by block.</em></h2>
+    <p>Replicas, contracts and the lease lifecycle in one view. Every node below is read from the vault as blocks go by.</p>
+  </div>
+
+  <div class="ws-grid">
+    <!-- left: toolbox -->
+    <aside class="ws-panel">
+      <header>Vault toolbox</header>
+      <div class="ws-body">
+        <h4>Replicas</h4>
+        <ul class="ws-list" id="wsReplicas"></ul>
+        <h4>Contracts</h4>
+        <ul class="ws-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M17 6l2 2M15 8l2 2"/></svg>LeaderLease.sol</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.2"/><path d="M12 9.3V8M12 17v-1.3M7 20v1.5M17 20v1.5"/></svg>FencedVault.sol</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>UniswapV3Adapter</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>ArbSys block clock</li>
+        </ul>
+        <h4>Venue &amp; data</h4>
+        <ul class="ws-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2 0 2-1.5 4.5-1.5S10 15 12 15s2-1.5 4.5-1.5S19 15 21 15M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2-1.5 4.5-1.5S19 19 21 19"/><path d="M12 3v8M8.5 7.5 12 11l3.5-3.5"/></svg>Uniswap v3 pool</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9 12l4 3 7-9"/><path d="M16 6h4v4"/></svg>Chainlink price feed</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></svg>Robinhood Chain testnet</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Blockscout explorer</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- middle: lifecycle canvas -->
+    <div class="ws-panel ws-canvas-panel">
+      <header>Lease lifecycle canvas</header>
+      <div class="ws-canvas" id="wsCanvas">
+        <svg class="ws-wires" id="wsWires" aria-hidden="true"></svg>
+        <div class="ws-node" id="nAcq" style="left:12%;top:7%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><b>acquire()</b><span id="nAcqT">Waiting for a replica</span></div></div>
+        <div class="ws-node" id="nOrd" style="left:44%;top:29%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><div><b>order()</b><span id="nOrdT">Swap via Uniswap</span></div></div>
+        <div class="ws-node stale" id="nStale" style="left:-9%;top:36%"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg><div><b>Stale order</b><span id="nStaleT">Old epoch · reverts on arrival</span></div></div>
+        <div class="ws-node" id="nRen" style="left:14%;top:55%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5"/></svg><div><b>renew()</b><span id="nRenT">Every L/2 blocks</span></div></div>
+        <div class="ws-node" id="nPoke" style="left:47%;top:77%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4.5"/></svg><div><b>poke()</b><span id="nPokeT">Auto-brake · −20% per step</span></div></div>
+        <div class="ws-acts" style="right:4%;top:6%"><button class="btn sm" data-ws="partition">Partition leader</button></div>
+        <div class="ws-acts" style="right:4%;top:47%"><button class="btn sm" data-ws="killAll">Kill all</button></div>
+        <div class="ws-acts" style="right:4%;top:58%"><button class="btn sm" data-ws="reviveAll">Revive all</button></div>
+        <div class="ws-status" style="left:4%;bottom:5%"><div><span class="s-dot" id="wsDot"></span><b id="wsState">Status</b></div><small id="wsStateT">—</small></div>
+      </div>
+    </div>
+
+    <!-- right: holder + controls -->
+    <aside class="ws-panel">
+      <header>Baton holder &amp; controls</header>
+      <div class="ws-body">
+        <h4 id="holderHead">Baton holder</h4>
+        <div class="ws-card">
+          <div class="who"><div class="ava" id="holderAvatar"></div><div><b id="holderName">—</b><small id="holderRole">—</small></div></div>
+          <p id="holderQuote"></p>
+          <div class="ws-tags"><span id="wsEpoch">Epoch 0</span><span id="wsNonce">Nonce 0</span></div>
+        </div>
+        <div class="ws-card">
+          <small class="ws-k">Lease status</small>
+          <div class="st" id="leaseStatus"></div>
+          <div class="s-meter" id="leaseMeter"><i style="width:0"></i></div>
+        </div>
+        <h4>Guarantees</h4>
+        <div class="ws-tags"><span>One steerer per block</span><span>Fenced epochs</span><span>Auto-brake liveness</span></div>
+        <div class="ws-mini">
+          <div><b id="sbReverts">0</b><small>Stale orders rejected</small></div>
+          <div><b id="sbDupes">0</b><small>Double orders</small></div>
+        </div>
+      </div>
+      <footer>
+        <a class="btn blue wide" href="#console">See it in action</a>
+        <small>9 invariants · 5/5 mutants caught · <button class="ws-poke" id="pokeBtn">poke()</button></small>
+      </footer>
+    </aside>
+  </div>
+ </div>
+</section>
+
+<!-- ================================================================ REPLICAS: white -->
+<section class="replicas" id="replicas">
+ <div class="rp-fit fit-screen">
+  <div class="rp-head">
+    <span class="ws-pill">✦ Baton holder &amp; crew</span>
+    <h2 class="serif">Leases, measured <em>in blocks.</em></h2>
+    <p>The timeline is computed from the contract: when the lease expires, when another replica may take over, and when the vault starts braking on its own.</p>
+  </div>
+
+  <div class="rep-grid">
+    <article class="card-l leader">
+      <div class="who">
+        <div class="ava lg" id="lpAvatar"></div>
+        <div><div class="name" id="lpName">—</div><div class="addr mono" id="lpAddr">—</div></div>
+      </div>
+      <div class="badges" id="lpBadges"></div>
+      <div class="cfg">
+        <div class="cfg-h">Lease config <span>(immutable)</span></div>
+        <div class="tiles" id="cfgTools"></div>
+      </div>
+      <div class="tl-panel">
+        <div class="tl-tags"><span class="tag" id="tlTagL">Epoch —</span><span class="tag" id="tlTagR">Status: —</span></div>
+        <div class="tl" id="tl">
+          <div class="seg-live">lease</div><div class="seg-settle">D</div><div class="seg-grace">grace</div><div class="seg-orphan">brake</div>
+          <span class="cursor" data-label="now"></span>
+        </div>
+        <div class="tl-scale mono" id="tlScale"></div>
+      </div>
+      <p class="muted">The baton holder renews every L/2 blocks. When few blocks are left, the SDK stops sending orders on its own, before the contract has to reject them.</p>
+      <a class="btn blue wide" href="#console">See it in action in the console</a>
+    </article>
+
+    <div class="mini-grid">
+      <article class="card-l mini" id="pc1"></article>
+      <article class="card-l mini" id="pc2"></article>
+      <article class="card-l mini" id="pc3"></article>
+    </div>
+  </div>
+  <div class="rp-foot">
+    <p>Only the owner can withdraw. Replicas trade under a notional cap and an oracle slippage limit, so a leaked key cannot drain the vault.</p>
+    <div><a class="btn" href="#console">Open console</a><a class="btn text" href="#guarantees">See the guarantees →</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================================================================ GUARANTEES: soft grey -->
+<section class="guarantees" id="guarantees">
+  <div class="wrap g-grid">
+    <div class="g-left">
+      <span class="eyebrow">✦ Core guarantees</span>
+      <h2 class="serif">Enforced by contract.<br /><em>Proven by fuzzer.</em></h2>
+      <p class="muted">The venue is Uniswap on Robinhood Chain. Swaps settle in the same tx, so no in-flight or resting order can slip past the fence.</p>
+      <div class="g-photo" aria-hidden="true"></div>
+      <div class="g-cta"><a class="btn blue" href="#console">Try a chaos scenario</a><a class="btn text" href="#keeper">Run your own keeper →</a></div>
+    </div>
+    <div class="g-right">
+      <div class="g-row"><div class="ico blue"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div><h3>One steerer per block</h3><p>At most one address passes order() per block. Stale epoch, future epoch or past expiry: revert.</p></div></div>
+      <div class="g-row"><div class="ico blue"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/><path d="m16 15 2 2 4-4"/></svg></div>
+        <div><h3>Global nonce, unique cloid</h3><p>The nonce only goes up and never resets. cloid = (epoch &lt;&lt; 64) | nonce, so replays from old epochs have no gap to use.</p></div></div>
+      <div class="g-row"><div class="ico blue"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+        <div><h3>Auto-brake liveness</h3><p>Past expiry + G, anyone may poke(). Unwind chases a target, so an unfilled step is caught up on the next one.</p></div></div>
+      <div class="proofs">
+        <div class="proof">
+          <div class="big">32,768</div>
+          <div class="t-b">calls per invariant run</div>
+          <p>9 invariants, 256 runs × 128 depth, 0 violations.</p>
+        </div>
+        <div class="proof">
+          <div class="big">5/5</div>
+          <div class="t-b">mutants caught</div>
+          <ul class="checks"><li>Epoch check removed</li><li>Nonce check removed</li><li>Expiry check removed</li><li>Unwind sells everything</li><li>poke() ignores K</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ CONSOLE: dark band -->
+<section class="console-band wrap" id="console">
+  <div class="c-head">
+    <span class="eyebrow light">✦ Console</span>
+    <h2 class="serif">Cut the network. Kill them all.<br /><em>Watch the contract hold.</em></h2>
+    <p id="consoleSub"></p>
+  </div>
+  <div class="console">
+    <div class="panel log">
+      <div class="log-head"><h3>Event log</h3><span class="mono" id="logCount">0 events</span></div>
+      <div class="log-body" id="logBody" aria-live="polite"></div>
+    </div>
+    <div class="panel controls" id="controls">
+      <h3>Chaos scenarios</h3>
+      <div class="row">
+        <button class="chip-btn on" data-act="auto">▶ Auto demo script</button>
+        <button class="chip-btn" data-act="pause">❚❚ Pause</button>
+        <button class="chip-btn" data-act="fast">⏩ 4×</button>
+      </div>
+      <div id="simReplicas" style="display:grid;gap:10px"></div>
+      <div class="row">
+        <button class="chip-btn danger" data-act="killAll">Kill all replicas</button>
+        <button class="chip-btn" data-act="reviveAll">Revive all</button>
+        <button class="chip-btn" data-act="reset">Reset</button>
+      </div>
+      <p class="note">Partition the leader and watch its late order revert. Kill every replica and watch the keeper shrink the position 20% per step. Then revive one replica: it has to ack the <span class="mono">stateHash</span> before it may take the wheel.</p>
+      <p class="note" id="liveNote" hidden>Live mode: chaos buttons are disabled. Data is read straight from the contract every 2 seconds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ CTA: photo card -->
+<section class="cta" id="keeper">
+  <div class="cta-card">
+    <span class="eyebrow light">✦ Become a keeper</span>
+    <h2 class="serif">Guard your own vault,<br /><em>without waiting on anyone.</em></h2>
+    <p>A keeper is a tiny loop: every K blocks check isOrphan(), then call poke(). Owners should run one as a backup.</p>
+    <div class="watch-row">
+      <form class="watch dark" id="loadForm2" autocomplete="off">
+        <input id="vaultInput2" placeholder="RPC URL" spellcheck="false" aria-label="RPC URL" />
+        <button class="btn white" type="submit">Save RPC</button>
+      </form>
+      <a class="btn glassbtn" href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener">Explorer</a>
+    </div>
+    <div class="ticks"><span>Tip only when something sells</span><span>Oracle-bounded slippage</span><span>Reduce-only</span></div>
+  </div>
+</section>
+
+<footer class="foot wrap">
+  <div class="f-brand">
+    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#mark" /></svg>
+          <span class="wordmark">Epoch Leash</span>
+        </a>
+    <p class="muted">Leader lease, fencing and auto-brake for multi-replica bots.</p>
+    <p class="muted small">MIT · provided as is</p>
+    <p class="f-soc"><a class="soc" href="https://github.com/epochleash" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="soc" href="https://x.com/Epochleash" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></p>
+  </div>
+  <div><h4>Contracts</h4><span>LeaderLease.sol</span><span>FencedVault.sol</span><span>UniswapV3Adapter</span><span>Deploy script</span></div>
+  <div><h4>Test</h4><span>Unit tests (38)</span><span>Invariant A–I</span><span>Mutation check</span><span>Chaos harness</span></div>
+  <div><h4>Operations</h4><span>Replica SDK</span><span>Keeper bot</span><span>Indexer</span><span>Telegram alerts</span></div>
+  <div><h4>Network</h4><span>Mainnet 4663</span><span>Testnet 46630</span><a href="https://docs.robinhood.com/chain/connecting/" target="_blank" rel="noopener">Docs RPC</a><a href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener">Blockscout</a></div>
+  <div class="f-bottom">
+    <span>© 2026 Epoch Leash. Automatic unwind can realize losses.</span>
+    <span><span class="s-dot" id="footDot"></span><span id="footStatus">Simulation running</span></span>
+  </div>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

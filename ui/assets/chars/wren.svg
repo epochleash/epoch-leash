@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient>
+<linearGradient id="bd" gradientUnits="userSpaceOnUse" x1="30" y1="20" x2="90" y2="120"><stop offset="0" stop-color="#f0f9ff"/><stop offset=".55" stop-color="#bae6fd"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#bae6fd"/></linearGradient>
+<radialGradient id="ew" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f1f6fb"/><stop offset="1" stop-color="#cfdbe8"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".22"/></filter>
+<filter id="es" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000" flood-opacity=".25"/></filter>
+<filter id="bl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+<clipPath id="c"><rect width="120" height="120" rx="30"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="120" height="120" fill="url(#bg)"/>
+
+<g filter="url(#sh)" fill="url(#bd)"><circle cx="60" cy="84" r="46"/><ellipse cx="54" cy="38" rx="7" ry="12" transform="rotate(-20 54 38)"/><ellipse cx="66" cy="36" rx="6" ry="11" transform="rotate(15 66 36)"/></g>
+<g clip-path="url(#c)" opacity=".5"><ellipse cx="44" cy="50" rx="22" ry="12" fill="#fff" filter="url(#bl)"/></g>
+<g filter="url(#es)"><circle cx="45" cy="72" r="13" fill="url(#ew)"/><circle cx="49" cy="71" r="7.15" fill="#0b0b10"/><circle cx="46.66" cy="68.4" r="1.69" fill="#fff" opacity=".85"/></g><g filter="url(#es)"><circle cx="76" cy="72" r="13" fill="url(#ew)"/><circle cx="80" cy="71" r="7.15" fill="#0b0b10"/><circle cx="77.66" cy="68.4" r="1.69" fill="#fff" opacity=".85"/></g><path d="M57 86 L65 86 L61 93Z" fill="#f59e0b" filter="url(#es)"/>
+</g></svg>

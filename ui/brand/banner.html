@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><title>Epoch Leash · banner</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; background: #0a0f1c; }
+  #banner { width: 1500px; height: 500px; position: relative; overflow: hidden; color: #fff; font-family: "Inter Tight", system-ui, sans-serif;
+    background: url(../assets/bg-hero.jpg) center 78% / cover; }
+  /* darken for legibility; X places the avatar over the lower left, so content sits centre-right */
+  #banner::before { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(8, 14, 20, .55) 0%, rgba(8, 14, 20, .35) 30%, rgba(8, 14, 20, .55) 62%, rgba(8, 14, 20, .75) 100%),
+                linear-gradient(180deg, rgba(8, 14, 20, .35), transparent 40%, rgba(8, 14, 20, .5)); }
+  .copy { position: absolute; right: 120px; top: 50%; transform: translateY(-50%); width: 760px; }
+  .brand { display: flex; align-items: center; gap: 22px; }
+  .brand img { width: 92px; height: 92px; filter: drop-shadow(0 10px 26px rgba(0,0,0,.4)); }
+  .brand h1 { margin: 0; font-size: 92px; font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+  .tag { margin: 22px 0 0; font-size: 30px; font-weight: 400; letter-spacing: -.015em; color: rgba(255,255,255,.88); }
+  .row { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+  .pill { padding: 9px 18px; border-radius: 999px; font-size: 17px; font-weight: 500; color: rgba(255,255,255,.92);
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(14px); }
+  .crew { display: flex; gap: 8px; margin-left: 6px; }
+  .crew img { width: 40px; height: 40px; border-radius: 28%; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+</style></head>
+<body><div id="banner">
+  <div class="copy">
+    <div class="brand"><img src="../assets/marks/epoch-badge.svg" alt="" /><h1>Epoch Leash</h1></div>
+    <p class="tag">One wheel for every replica. Zero double orders.</p>
+    <div class="row">
+      <span class="pill">$EPOCH</span><span class="pill">Robinhood Chain</span>
+      <span class="crew"><img src="../assets/chars/rook.svg" alt="" /><img src="../assets/chars/brann.svg" alt="" /><img src="../assets/chars/wren.svg" alt="" /><img src="../assets/chars/odessa.svg" alt="" /></span>
+    </div>
+  </div>
+</div></body></html>

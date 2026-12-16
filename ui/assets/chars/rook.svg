@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#5eead4"/></linearGradient>
+<linearGradient id="bd" gradientUnits="userSpaceOnUse" x1="30" y1="20" x2="90" y2="120"><stop offset="0" stop-color="#f0fdfa"/><stop offset=".55" stop-color="#99f6e4"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d1faf3"/><stop offset="1" stop-color="#8ef0dc"/></linearGradient>
+<radialGradient id="ew" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f1f6fb"/><stop offset="1" stop-color="#cfdbe8"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".22"/></filter>
+<filter id="es" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000" flood-opacity=".25"/></filter>
+<filter id="bl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+<clipPath id="c"><rect width="120" height="120" rx="30"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="120" height="120" fill="url(#bg)"/>
+<circle cx="96" cy="18" r="20" fill="#fef9c3" opacity=".55" filter="url(#bl)"/>
+<g filter="url(#sh)" fill="url(#bd)"><rect x="22" y="46" width="76" height="90" rx="20"/><rect x="22" y="28" width="21" height="32" rx="8"/><rect x="49.5" y="28" width="21" height="32" rx="8"/><rect x="77" y="28" width="21" height="32" rx="8"/></g>
+<g clip-path="url(#c)" opacity=".5"><ellipse cx="44" cy="50" rx="22" ry="12" fill="#fff" filter="url(#bl)"/></g>
+<g filter="url(#es)"><circle cx="46" cy="76" r="11" fill="url(#ew)"/><circle cx="48" cy="77" r="6.050000000000001" fill="#0b0b10"/><circle cx="46.02" cy="74.8" r="1.4300000000000002" fill="#fff" opacity=".85"/></g><g filter="url(#es)"><circle cx="74" cy="76" r="11" fill="url(#ew)"/><circle cx="76" cy="77" r="6.050000000000001" fill="#0b0b10"/><circle cx="74.02" cy="74.8" r="1.4300000000000002" fill="#fff" opacity=".85"/></g>
+</g></svg>

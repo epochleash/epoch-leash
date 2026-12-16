@@ -1,0 +1,16 @@
+{
+  "name": "epoch-bot",
+  "private": true,
+  "type": "module",
+  "description": "Epoch replica SDK, keeper and event log for the FencedVault on Robinhood Chain",
+  "scripts": {
+    "wallets": "node wallets.mjs",
+    "replica": "node replica.mjs",
+    "keeper": "node keeper.mjs",
+    "watch": "node watch.mjs",
+    "fund": "node fund.mjs"
+  },
+  "dependencies": {
+    "viem": "2.21.54"
+  }
+}

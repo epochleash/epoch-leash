@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2410c"/><stop offset="1" stop-color="#fdba74"/></linearGradient>
+<linearGradient id="bd" gradientUnits="userSpaceOnUse" x1="30" y1="20" x2="90" y2="120"><stop offset="0" stop-color="#fff7ed"/><stop offset=".55" stop-color="#fed7aa"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3c7"/><stop offset="1" stop-color="#fdba74"/></linearGradient>
+<radialGradient id="ew" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f1f6fb"/><stop offset="1" stop-color="#cfdbe8"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".22"/></filter>
+<filter id="es" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000" flood-opacity=".25"/></filter>
+<filter id="bl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+<clipPath id="c"><rect width="120" height="120" rx="30"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="120" height="120" fill="url(#bg)"/>
+<path d="M92 14a12 12 0 1 0 10 18a10 10 0 1 1-10-18z" fill="#fff7ed" opacity=".85"/>
+<g filter="url(#sh)" fill="url(#bd)"><path d="M8 130C8 82 30 52 60 52C90 52 112 82 112 130Z"/><circle cx="60" cy="50" r="9"/><circle cx="72" cy="44" r="6"/></g>
+<g clip-path="url(#c)" opacity=".5"><ellipse cx="44" cy="50" rx="22" ry="12" fill="#fff" filter="url(#bl)"/></g>
+<g filter="url(#es)"><circle cx="46" cy="86" r="11" fill="url(#ew)"/><circle cx="46" cy="89" r="6.050000000000001" fill="#0b0b10"/><circle cx="44.02" cy="86.8" r="1.4300000000000002" fill="#fff" opacity=".85"/><path d="M34 85 A12 12 0 0 1 58 85Z" fill="url(#lid)"/></g><g filter="url(#es)"><circle cx="74" cy="86" r="11" fill="url(#ew)"/><circle cx="74" cy="89" r="6.050000000000001" fill="#0b0b10"/><circle cx="72.02" cy="86.8" r="1.4300000000000002" fill="#fff" opacity=".85"/><path d="M62 85 A12 12 0 0 1 86 85Z" fill="url(#lid)"/></g>
+</g></svg>

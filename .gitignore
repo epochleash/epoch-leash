@@ -1,0 +1,24 @@
+out/
+cache/
+broadcast/
+.env
+.playwright-mcp/
+
+# bots
+bot/node_modules/
+bot/events.jsonl
+.secrets/
+dist/
+epochleash-site.zip
+bot/logs/
+
+# unused early drafts kept locally (old mockups and stylesheets)
+ui/styles.css
+ui/stage.css
+ui/assets/hero.jpg
+ui/assets/templates.jpg
+ui/assets/profiles.jpg
+ui/assets/capabilities.jpg
+ui/assets/cta-footer.jpg
+ui/assets/marks/aster.svg
+ui/assets/marks/epoch-d.txt
