@@ -55,3 +55,12 @@ Mainnet defaults: L=1800 (~3 min), D=20, G=1800, K=600 (~1 min), 20% per step, 1
 The contracts never read wall-clock time: leases, grace, settle delay and unwind spacing are all counted in
 Robinhood Chain L2 block numbers (`ArbSys.arbBlockNumber()`), so clock skew between replicas cannot matter.
 Every human-facing timestamp the bots write (logs, `events.jsonl` `seenAt`) is ISO 8601 in UTC (`...Z`).
+
+## Running the bots on a server
+
+`bot/systemd/epochleash-rook.service` is the unit used in production: a dedicated `epochbot` user, the bot code in
+`/opt/epochleash/bot`, a `/opt/epochleash/.env` (mode 600) holding only that host's key, `Restart=always` and a
+160 MB memory cap. Copy it per role (`replica.mjs --as brann`, `keeper.mjs`, `watch.mjs`) and keep each replica on a
+different host. `RENEW_AT_BPS=4000` renews when 40% of the lease is left: one renewal per ~1.1 lease instead of two.
+
+Source for the vault and adapter is verified on Sourcify (exact match), which Blockscout reads.

@@ -26,6 +26,10 @@ if (NETWORK === "mainnet" && stratName !== "none" && process.env.ALLOW_MAINNET_T
 
 const cfg = await config();
 const SAFETY = cfg.L / 5n; // stop sending orders when this few blocks remain
+// Renew once this share of the lease is left (basis points). 5000 = at L/2. Lower = fewer renewals (cheaper),
+// but less room for a slow RPC. Never below 2 x SAFETY, so trading stops before the renewal window closes.
+const RENEW_BPS = BigInt(Math.max(Number(process.env.RENEW_AT_BPS || 5000), 4000 /* 2 x L/5 */));
+const RENEW_AT = (cfg.L * RENEW_BPS) / 10000n;
 log(name, `${me} on ${NETWORK} · L=${cfg.L} D=${cfg.D} G=${cfg.G} K=${cfg.K} · strategy=${stratName}`);
 if (!(await read("isReplica", [me]))) log(name, "WARNING: this key is not a registered replica; acquire() will revert");
 
@@ -41,8 +45,8 @@ async function tick() {
 
   if (mine) {
     const left = expiry - now;
-    // renew once per half-lease
-    if (left <= cfg.L / 2n && !(lastRenewEpoch === epoch && now - lastRenewAt < cfg.L / 4n)) {
+    // renew once per lease, when RENEW_AT blocks are left
+    if (left <= RENEW_AT && !(lastRenewEpoch === epoch && now - lastRenewAt < cfg.L / 4n)) {
       busy = true;
       try {
         const { hash } = await send(w, "renew", [epoch]);

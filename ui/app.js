@@ -472,7 +472,7 @@ $("pokeBtn").addEventListener("click", async () => {
 
 function setMode(m) {
   mode = m;
-  $("netLabel").textContent = m === "demo" ? "Demo mode" : "Robinhood Chain";
+  $("netLabel").textContent = m === "demo" ? "Simulator" : "Robinhood Chain";
   $("netDot").className = `s-dot ${m === "demo" ? "amber" : "live"}`;
   $("footDot").className = `s-dot ${m === "demo" ? "amber" : ""}`;
   $("footStatus").textContent = m === "demo" ? "Simulation running" : "Connected to contract";
@@ -522,9 +522,14 @@ const qVault = new URLSearchParams(location.search).get("vault");
 if (qVault) {
   $("vaultInput").value = qVault;
   startLive(qVault).catch((e) => { showErr(e); startDemo(); });
-} else {
+} else if (new URLSearchParams(location.search).has("demo")) {
   $("vaultInput").value = LIVE_VAULT;
   startDemo();
+} else {
+  // Default: the real vault on Robinhood Chain mainnet. The in-browser simulator is only a fallback.
+  $("vaultInput").value = LIVE_VAULT;
+  $("netLabel").textContent = "Connecting…";
+  startLive(LIVE_VAULT).catch((e) => { showErr(e); startDemo(); });
 }
 
 function smallCard(c) {

@@ -1,0 +1,22 @@
+[Unit]
+Description=Epoch Leash rook bot (Robinhood Chain mainnet)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=epochbot
+WorkingDirectory=/opt/epochleash/bot
+Environment=NODE_OPTIONS=--max-old-space-size=96
+ExecStart=/usr/bin/node replica.mjs --as rook
+Restart=always
+RestartSec=5
+MemoryMax=160M
+StandardOutput=append:/opt/epochleash/bot/logs/rook.log
+StandardError=append:/opt/epochleash/bot/logs/rook.log
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
