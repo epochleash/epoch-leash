@@ -1,0 +1,10 @@
+{
+  "name": "Grid between 1200 and 1500 USDG, 7 levels, 15 USDG per order",
+  "type": "grid",
+  "lower": 1200,
+  "upper": 1500,
+  "levels": 7,
+  "orderSize": 15,
+  "every": "1m",
+  "limits": { "slippageBps": 50, "maxOrdersPerHour": 6, "minQuoteReserve": 10 }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Keep half the vault in WETH, check every 30 minutes",
+  "type": "rebalance",
+  "targetRiskPct": 50,
+  "bandPct": 5,
+  "maxOrder": 100,
+  "every": "30m",
+  "limits": { "slippageBps": 50, "maxOrdersPerHour": 4 }
+}

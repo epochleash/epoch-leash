@@ -64,3 +64,8 @@ Every human-facing timestamp the bots write (logs, `events.jsonl` `seenAt`) is I
 different host. `RENEW_AT_BPS=4000` renews when 40% of the lease is left: one renewal per ~1.1 lease instead of two.
 
 Source for the vault and adapter is verified on Sourcify (exact match), which Blockscout reads.
+
+## Trading plans
+
+Each owner sets their own strategy as a JSON plan (hold, dca, twap, rebalance, grid, plus optional limits).
+See [bot/plans/README.md](bot/plans/README.md). Check one with `node plan.mjs check <plan.json>` before running it.

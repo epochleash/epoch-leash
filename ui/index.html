@@ -52,7 +52,7 @@
         </a>
         <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
         <div class="menu" id="menu">
-          <a href="#how">How it works</a><a href="#status">Live status</a><a href="#replicas">Replicas</a><a href="#guarantees">Guarantees</a><a href="#console">Console</a><a href="#keeper">Keeper</a>
+          <a href="#how">How it works</a><a href="#status">Live status</a><a href="#replicas">Replicas</a><a href="#guarantees">Guarantees</a><a href="#plans">Plans</a><a href="#console">Console</a><a href="#keeper">Keeper</a>
         </div>
       </div>
       <div class="top-right">
@@ -268,6 +268,41 @@
   </div>
 </section>
 
+<!-- ================================================================ PLANS: owner-written trading plans -->
+<section class="plans" id="plans">
+  <div class="wrap pl-grid">
+    <div class="pl-left">
+      <span class="eyebrow">✦ Your plan, your rules</span>
+      <h2 class="serif">Every owner sets<br /><em>their own strategy.</em></h2>
+      <p class="muted">Pick a plan type and fill in the numbers. The builder writes the JSON plan your bots read. The vault's own limits still apply, so a plan can only make the bot more careful, never less.</p>
+      <form class="pl-form" id="planForm" autocomplete="off">
+        <div class="pl-types" role="radiogroup" aria-label="Plan type">
+          <label><input type="radio" name="type" value="dca" checked /><span>DCA</span></label>
+          <label><input type="radio" name="type" value="twap" /><span>TWAP</span></label>
+          <label><input type="radio" name="type" value="rebalance" /><span>Rebalance</span></label>
+          <label><input type="radio" name="type" value="grid" /><span>Grid</span></label>
+          <label><input type="radio" name="type" value="hold" /><span>Hold</span></label>
+        </div>
+        <p class="pl-help" id="planHelp"></p>
+        <div class="pl-fields" id="planFields"></div>
+        <details class="pl-limits"><summary>Safety limits (optional)</summary><div class="pl-fields" id="planLimits"></div></details>
+      </form>
+    </div>
+    <div class="pl-right">
+      <div class="pl-card">
+        <div class="pl-head"><span class="mono" id="planFile">plans/my-plan.json</span><span class="pl-state" id="planState"></span></div>
+        <pre class="mono" id="planJson"></pre>
+        <div class="pl-actions"><button class="btn blue" type="button" id="planDownload">Download plan</button><button class="btn" type="button" id="planCopy">Copy JSON</button></div>
+      </div>
+      <div class="pl-card dark">
+        <div class="pl-head"><span>Run it</span></div>
+        <pre class="mono" id="planCmd"></pre>
+        <p class="pl-note">Check it first: the dry run reads your vault and prints the next order without sending anything. On mainnet, any plan other than Hold also needs <code>ALLOW_MAINNET_TRADING=yes</code> in your own <code>.env</code>. Not financial advice: you choose the numbers and carry the risk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================================================================ CONSOLE: dark band -->
 <section class="console-band wrap" id="console">
   <div class="c-head">
@@ -336,5 +371,6 @@
 </footer>
 
 <script type="module" src="./app.js"></script>
+<script src="./plans.js"></script>
 </body>
 </html>

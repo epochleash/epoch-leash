@@ -1,0 +1,9 @@
+{
+  "name": "Sell 0.5 WETH in 20 slices, one every 15 minutes",
+  "type": "twap",
+  "side": "sell",
+  "total": 0.5,
+  "slices": 20,
+  "every": "15m",
+  "limits": { "slippageBps": 40, "pauseIfPriceBelow": 1000 }
+}

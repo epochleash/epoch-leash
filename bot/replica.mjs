@@ -7,6 +7,7 @@
 // All timing is in L2 blocks read from the vault's own clock(), never the local wall clock.
 import { read, send, wallet, clockMax, config, revertName, log, sleep, need, NETWORK, ERC20_ABI, pub } from "./lib.mjs";
 import { strategies } from "./strategy.mjs";
+import { loadPlan, planStrategy, secondsPerBlock } from "./plans.mjs";
 
 const arg = (k, d) => {
   const i = process.argv.indexOf(`--${k}`);
@@ -17,14 +18,23 @@ const name = arg("as", "rook");
 const w = wallet(need(`${name.toUpperCase()}_KEY`));
 const me = w.account.address;
 const POLL_MS = Number(arg("poll", process.env.POLL_MS || 400));
-const stratName = arg("strategy", process.env.STRATEGY || "none");
-const strategy = strategies[stratName];
-if (!strategy) throw new Error(`unknown strategy ${stratName}; have ${Object.keys(strategies).join(", ")}`);
-if (NETWORK === "mainnet" && stratName !== "none" && process.env.ALLOW_MAINNET_TRADING !== "yes") {
+// A plan file (--plan plans/x.json or PLAN=...) wins over a built-in strategy name.
+const planPath = arg("plan", process.env.PLAN || "");
+const plan = planPath ? loadPlan(planPath) : null;
+const stratName = plan ? `plan:${plan.name} (${plan.type})` : arg("strategy", process.env.STRATEGY || "none");
+const trades = plan ? plan.type !== "hold" : stratName !== "none";
+let strategy = plan ? null : strategies[stratName];
+if (!plan && !strategy) throw new Error(`unknown strategy ${stratName}; have ${Object.keys(strategies).join(", ")}`);
+if (NETWORK === "mainnet" && trades && process.env.ALLOW_MAINNET_TRADING !== "yes") {
   throw new Error("refusing to trade on mainnet: set ALLOW_MAINNET_TRADING=yes in .env yourself if you mean it");
 }
 
 const cfg = await config();
+if (plan) {
+  const spb = await secondsPerBlock(pub);
+  strategy = planStrategy(plan, { spb, log: (m) => log(name, `plan: ${m}`) });
+  log(name, `plan "${plan.name}" (${plan.type}) · decides every ${strategy.interval} blocks (~${(Number(strategy.interval) * spb).toFixed(0)}s at ${spb.toFixed(3)}s/block)`);
+}
 const SAFETY = cfg.L / 5n; // stop sending orders when this few blocks remain
 // Renew once this share of the lease is left (basis points). 5000 = at L/2. Lower = fewer renewals (cheaper),
 // but less room for a slow RPC. Never below 2 x SAFETY, so trading stops before the renewal window closes.
@@ -62,14 +72,14 @@ async function tick() {
     }
     if (left <= SAFETY) return; // too close to expiry: do nothing the contract might reject
 
-    const orders = await strategy.decide({ now, epoch, read, pub });
+    const orders = await strategy.decide(await tradeCtx(now, epoch));
     for (const o of orders) {
       busy = true;
       try {
         const nonce = (await read("lastNonce")) + 1n;
         const minOut = await minOutFor(o.isBuy, o.amountIn, o.slipBps ?? 50);
         const { hash } = await send(w, "order", [epoch, nonce, o.isBuy, o.amountIn, minOut]);
-        log(name, `order epoch ${epoch} nonce ${nonce} ${o.isBuy ? "buy" : "sell"} ${o.amountIn} · ${hash}`);
+        log(name, `order epoch ${epoch} nonce ${nonce} ${o.note || `${o.isBuy ? "buy" : "sell"} ${o.amountIn}`} · ${hash}`);
       } catch (e) {
         log(name, `order rejected: ${revertName(e)}`);
       } finally {
@@ -94,6 +104,15 @@ async function tick() {
   } finally {
     busy = false;
   }
+}
+
+/// What a strategy or plan gets to look at: clock, balances, oracle price, decimals and the vault's hard limits.
+let maxNotional;
+async function tradeCtx(now, epoch) {
+  await minOutFor(true, 0n, 0); // loads decimals once
+  if (maxNotional === undefined) maxNotional = await read("MAX_NOTIONAL_QUOTE");
+  const [[risk, quote], p] = await Promise.all([read("balances"), read("oraclePrice")]);
+  return { now, epoch, read, pub, balances: { risk, quote }, price: Number(p) / 10 ** Number(dec.o), dec, vaultSlipBps: Number(cfg.slipBps), maxNotionalQuote: maxNotional };
 }
 
 /// min-out a little under the oracle (inside the vault's MAX_SLIPPAGE_BPS).

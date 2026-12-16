@@ -1,0 +1,10 @@
+{
+  "name": "Buy 10 USDG of WETH every hour, below 1500, up to 300 USDG",
+  "type": "dca",
+  "side": "buy",
+  "amount": 10,
+  "every": "1h",
+  "onlyBelow": 1500,
+  "maxTotal": 300,
+  "limits": { "slippageBps": 50, "minQuoteReserve": 20, "maxOrdersPerHour": 2 }
+}
